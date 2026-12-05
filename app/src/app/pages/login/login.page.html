@@ -1,0 +1,63 @@
+<ion-content class="ion-padding">
+  <div class="contenido">
+    <div class="encabezado">
+      <div class="logo">
+        <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
+      </div>
+      <h1>GastoSnap</h1>
+      <p>Lleva el control de tus gastos con la foto del recibo</p>
+    </div>
+
+    <form #formulario="ngForm" (ngSubmit)="iniciarSesion(formulario)" novalidate>
+      <div class="campo">
+        <ion-input
+          label="Correo electrónico"
+          labelPlacement="floating"
+          fill="outline"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          name="correo"
+          [(ngModel)]="datos.correo"
+          #correo="ngModel"
+          required
+          email
+        ></ion-input>
+        @if (correo.invalid && correo.touched) {
+          <ion-text color="danger" class="mensaje-error">
+            @if (correo.hasError('required')) {
+              El correo es obligatorio.
+            } @else {
+              El correo no tiene un formato válido.
+            }
+          </ion-text>
+        }
+      </div>
+
+      <div class="campo">
+        <ion-input
+          label="Contraseña"
+          labelPlacement="floating"
+          fill="outline"
+          type="password"
+          autocomplete="current-password"
+          name="password"
+          [(ngModel)]="datos.password"
+          #password="ngModel"
+          required
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+        @if (password.invalid && password.touched) {
+          <ion-text color="danger" class="mensaje-error">La contraseña es obligatoria.</ion-text>
+        }
+      </div>
+
+      <ion-button expand="block" type="submit" [disabled]="formulario.invalid || enviando()">
+        Iniciar sesión
+      </ion-button>
+    </form>
+
+    <p class="cambiar">¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+  </div>
+</ion-content>

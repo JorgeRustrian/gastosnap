@@ -1,0 +1,6 @@
+# Documento del trabajo (se entrega aparte)
+documento/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

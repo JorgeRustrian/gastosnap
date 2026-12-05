@@ -1,0 +1,147 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gastos" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo gasto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate class="contenido">
+    <div class="campo">
+      <ion-input
+        label="Descripción"
+        labelPlacement="floating"
+        fill="outline"
+        autocapitalize="sentences"
+        formControlName="descripcion"
+        [counter]="true"
+        maxlength="50"
+      ></ion-input>
+      @if (error('descripcion'); as mensaje) {
+        <ion-text color="danger" class="mensaje-error">{{ mensaje }}</ion-text>
+      }
+    </div>
+
+    <div class="campo">
+      <ion-input
+        label="Monto (Q)"
+        labelPlacement="floating"
+        fill="outline"
+        type="number"
+        inputmode="decimal"
+        step="0.01"
+        formControlName="monto"
+      ></ion-input>
+      @if (error('monto'); as mensaje) {
+        <ion-text color="danger" class="mensaje-error">{{ mensaje }}</ion-text>
+      }
+    </div>
+
+    <div class="campo">
+      <ion-select
+        label="Categoría"
+        labelPlacement="floating"
+        fill="outline"
+        interface="action-sheet"
+        cancelText="Cancelar"
+        [interfaceOptions]="{ header: 'Categoría' }"
+        formControlName="categoria"
+      >
+        @for (categoria of categorias; track categoria) {
+          <ion-select-option [value]="categoria">{{ categoria }}</ion-select-option>
+        }
+      </ion-select>
+      @if (error('categoria'); as mensaje) {
+        <ion-text color="danger" class="mensaje-error">{{ mensaje }}</ion-text>
+      }
+    </div>
+
+    <div class="campo">
+      <ion-item lines="none" class="campo-fecha">
+        <ion-label>Fecha</ion-label>
+        <ion-datetime-button slot="end" datetime="fecha-gasto"></ion-datetime-button>
+      </ion-item>
+      @if (error('fecha'); as mensaje) {
+        <ion-text color="danger" class="mensaje-error">{{ mensaje }}</ion-text>
+      }
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime
+            id="fecha-gasto"
+            presentation="date"
+            locale="es-GT"
+            [firstDayOfWeek]="1"
+            [showDefaultButtons]="true"
+            doneText="Listo"
+            cancelText="Cancelar"
+            formControlName="fecha"
+            (ionChange)="fechaElegida()"
+          ></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </div>
+
+    <div class="campo">
+      <ion-textarea
+        [label]="notaObligatoria() ? 'Nota' : 'Nota (opcional)'"
+        labelPlacement="floating"
+        fill="outline"
+        formControlName="nota"
+        [autoGrow]="true"
+        rows="3"
+        [counter]="true"
+        maxlength="150"
+      ></ion-textarea>
+      @if (error('nota'); as mensaje) {
+        <ion-text color="danger" class="mensaje-error">{{ mensaje }}</ion-text>
+      }
+    </div>
+
+    <div class="recibo">
+      <div class="recibo-encabezado">
+        <span class="titulo">Foto del recibo</span>
+        <span class="regla">
+          {{
+            fotoObligatoria()
+              ? 'Obligatoria para montos de Q100.00 o más'
+              : 'Opcional para montos menores a Q100.00'
+          }}
+        </span>
+      </div>
+
+      @if (foto(); as recibo) {
+        <img class="vista-previa" [src]="recibo.vistaPrevia" alt="Vista previa del recibo" />
+        <p class="tamano">
+          Foto reducida: {{ recibo.ancho }} × {{ recibo.alto }} px,
+          {{ recibo.archivo.size / 1024 | number: '1.0-0' }} KB
+        </p>
+        <div class="acciones">
+          <ion-button fill="outline" (click)="tomarFoto()">
+            <ion-icon slot="start" name="camera-reverse-outline"></ion-icon>
+            Volver a tomar
+          </ion-button>
+          <ion-button fill="clear" color="danger" (click)="quitarFoto()">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Quitar
+          </ion-button>
+        </div>
+      } @else {
+        <ion-button expand="block" fill="outline" (click)="tomarFoto()">
+          <ion-icon slot="start" name="camera-outline"></ion-icon>
+          Tomar foto
+        </ion-button>
+        @if (fotoObligatoria()) {
+          <ion-text color="danger" class="mensaje-error">
+            La foto del recibo es obligatoria para montos de Q100.00 o más.
+          </ion-text>
+        }
+      }
+    </div>
+
+    <ion-button expand="block" type="submit" [disabled]="formulario.invalid || guardando()"
+      >Guardar gasto</ion-button
+    >
+  </form>
+</ion-content>

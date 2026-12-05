@@ -1,0 +1,21 @@
+// Tema de GastoSnap: el color primario es un verde propio en lugar del azul de Ionic.
+// Ionic usa estas variables en botones, barras, chips, enlaces y en todo lo que lleva
+// color="primary". Los tonos shade y tint son el mismo verde un poco más oscuro y más claro.
+// Más información: https://ionicframework.com/docs/theming/colors
+
+:root {
+  --ion-color-primary: #2e7d32;
+  --ion-color-primary-rgb: 46, 125, 50;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #286e2c;
+  --ion-color-primary-tint: #438a47;
+
+  // Ionic resalta los campos válidos con el color "success"; se usa el mismo verde del tema
+  --ion-color-success: #2e7d32;
+  --ion-color-success-rgb: 46, 125, 50;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e2c;
+  --ion-color-success-tint: #438a47;
+}

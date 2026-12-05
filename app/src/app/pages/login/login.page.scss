@@ -1,0 +1,54 @@
+.contenido {
+  max-width: 420px;
+  margin: 0 auto;
+  // Sin barra superior, el contenido baja lo que mide la barra de estado del teléfono
+  padding-top: calc(var(--ion-safe-area-top, 0px) + 48px);
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 32px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--ion-color-medium);
+  }
+}
+
+.logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-size: 42px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+ion-button {
+  margin-top: 8px;
+}
+
+.cambiar {
+  text-align: center;
+  margin-top: 24px;
+
+  a {
+    color: var(--ion-color-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}

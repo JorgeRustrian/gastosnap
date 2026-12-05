@@ -1,0 +1,128 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <span class="nombre">{{ usuario()?.nombre }}</span>
+      <span class="carne">Carné {{ carne }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()" aria-label="Cerrar sesión">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Total acumulado de los gastos que se muestran y filtro por categoría -->
+  <ion-toolbar class="resumen">
+    <div class="fila-resumen">
+      <div class="total">
+        <span class="etiqueta">{{
+          filtro() === 'Todas' ? 'Total de gastos' : 'Total en ' + filtro()
+        }}</span>
+        <span class="monto">{{ total() | currency: 'GTQ' : 'symbol-narrow' }}</span>
+      </div>
+      <ion-select
+        class="filtro"
+        label="Categoría"
+        labelPlacement="stacked"
+        interface="popover"
+        [value]="filtro()"
+        (ionChange)="cambiarFiltro($event)"
+      >
+        <ion-select-option value="Todas">Todas</ion-select-option>
+        @for (categoria of categorias; track categoria) {
+          <ion-select-option [value]="categoria">{{ categoria }}</ion-select-option>
+        }
+      </ion-select>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (!cargando()) {
+    @if (gastos().length === 0) {
+      <div class="vacio">
+        <ion-icon name="wallet-outline" aria-hidden="true"></ion-icon>
+        <h2>Todavía no hay gastos</h2>
+        <p>Toca el botón + para registrar el primero.</p>
+      </div>
+    } @else if (gastosVisibles().length === 0) {
+      <div class="vacio">
+        <ion-icon name="wallet-outline" aria-hidden="true"></ion-icon>
+        <h2>No hay gastos de {{ filtro() }}</h2>
+        <p>Elige otra categoría o "Todas" en el filtro.</p>
+      </div>
+    } @else {
+      <p class="ayuda">Desliza un gasto hacia la izquierda para eliminarlo.</p>
+      <ion-list class="lista" lines="none">
+        @for (gasto of gastosVisibles(); track gasto.id) {
+          <ion-item-sliding #deslizable>
+            <ion-item class="item-tarjeta">
+              <ion-card class="tarjeta">
+                <div class="tarjeta-cuerpo">
+                  @if (gasto.fotoUrl) {
+                    <ion-thumbnail class="miniatura" (click)="fotoAbierta.set(gasto.fotoUrl)">
+                      <img [src]="gasto.fotoUrl" [alt]="'Recibo de ' + gasto.descripcion" />
+                    </ion-thumbnail>
+                  } @else {
+                    <div class="miniatura sin-foto" aria-label="Sin foto del recibo">
+                      <ion-icon [icon]="iconoRecibo"></ion-icon>
+                    </div>
+                  }
+                  <div class="datos">
+                    <div class="encabezado">
+                      <h2>{{ gasto.descripcion }}</h2>
+                      <span class="monto">{{
+                        gasto.monto | currency: 'GTQ' : 'symbol-narrow'
+                      }}</span>
+                    </div>
+                    <p class="fecha">{{ gasto.fecha | date: "d 'de' MMMM 'de' y" }}</p>
+                    <ion-chip [class]="estilo(gasto.categoria).clase">
+                      <ion-icon [icon]="estilo(gasto.categoria).icono"></ion-icon>
+                      <ion-label>{{ gasto.categoria }}</ion-label>
+                    </ion-chip>
+                    @if (gasto.nota) {
+                      <p class="nota">{{ gasto.nota }}</p>
+                    }
+                  </div>
+                </div>
+              </ion-card>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="danger" (click)="eliminar(gasto, deslizable)">
+                <ion-icon slot="top" name="trash-outline"></ion-icon>
+                Eliminar
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        }
+      </ion-list>
+    }
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="nuevoGasto()" aria-label="Registrar un gasto">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Foto del recibo en grande al tocar la miniatura -->
+  <ion-modal [isOpen]="fotoAbierta() !== null" (didDismiss)="fotoAbierta.set(null)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Recibo</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="fotoAbierta.set(null)">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="visor">
+        <img [src]="fotoAbierta()" alt="Foto del recibo" />
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

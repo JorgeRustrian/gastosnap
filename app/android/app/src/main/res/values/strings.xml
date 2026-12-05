@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GastoSnap</string>
+    <string name="title_activity_main">GastoSnap</string>
+    <string name="package_name">com.davinci.gastosnap</string>
+    <string name="custom_url_scheme">com.davinci.gastosnap</string>
+</resources>

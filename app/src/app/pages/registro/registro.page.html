@@ -1,0 +1,121 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form
+    #formulario="ngForm"
+    appContrasenasIguales
+    (ngSubmit)="registrar(formulario)"
+    novalidate
+    class="contenido"
+  >
+    <p class="indicacion">Completa tus datos para empezar a registrar tus gastos.</p>
+
+    <div class="campo">
+      <ion-input
+        label="Nombre"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="name"
+        autocapitalize="words"
+        name="nombre"
+        [(ngModel)]="datos.nombre"
+        #nombre="ngModel"
+        required
+        maxlength="100"
+      ></ion-input>
+      @if (nombre.invalid && nombre.touched) {
+        <ion-text color="danger" class="mensaje-error">El nombre es obligatorio.</ion-text>
+      }
+    </div>
+
+    <div class="campo">
+      <ion-input
+        label="Correo electrónico"
+        labelPlacement="floating"
+        fill="outline"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        name="correo"
+        [(ngModel)]="datos.correo"
+        #correo="ngModel"
+        required
+        email
+      ></ion-input>
+      @if (correo.invalid && correo.touched) {
+        <ion-text color="danger" class="mensaje-error">
+          @if (correo.hasError('required')) {
+            El correo es obligatorio.
+          } @else {
+            El correo no tiene un formato válido.
+          }
+        </ion-text>
+      }
+    </div>
+
+    <div class="campo">
+      <ion-input
+        label="Contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        type="password"
+        autocomplete="new-password"
+        name="password"
+        [(ngModel)]="datos.password"
+        #password="ngModel"
+        required
+        minlength="6"
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+      @if (password.invalid && password.touched) {
+        <ion-text color="danger" class="mensaje-error">
+          @if (password.hasError('required')) {
+            La contraseña es obligatoria.
+          } @else {
+            La contraseña debe tener al menos 6 caracteres.
+          }
+        </ion-text>
+      }
+    </div>
+
+    <div class="campo">
+      <ion-input
+        label="Confirmar contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        type="password"
+        autocomplete="new-password"
+        name="confirmacion"
+        [(ngModel)]="datos.confirmacion"
+        #confirmacion="ngModel"
+        required
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+      @if (
+        confirmacion.touched &&
+        (confirmacion.invalid || formulario.hasError('contrasenasDistintas'))
+      ) {
+        <ion-text color="danger" class="mensaje-error">
+          @if (confirmacion.hasError('required')) {
+            Confirma tu contraseña.
+          } @else {
+            Las contraseñas no coinciden.
+          }
+        </ion-text>
+      }
+    </div>
+
+    <ion-button expand="block" type="submit" [disabled]="formulario.invalid || enviando()">
+      Crear cuenta
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,28 @@
+# MySQL para desarrollo local. Levantar con:  docker compose up -d
+# Las credenciales son solo para la base local y coinciden con application.properties.
+# Usa el puerto 3307 de la computadora para no chocar con otro MySQL en el 3306.
+name: gastosnap
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: gastosnap-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: gastosnap
+      MYSQL_USER: gastosnap
+      MYSQL_PASSWORD: gastosnap123
+      TZ: America/Guatemala
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - gastosnap-datos:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  gastosnap-datos:

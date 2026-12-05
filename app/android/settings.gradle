@@ -1,0 +1,10 @@
+// Capacitor 9 compila el plugin de cámara con un JDK 21 exacto (jvmToolchain(21)).
+// Con este plugin, si la computadora no tiene un JDK 21, Gradle lo descarga solo
+// en su propia carpeta (~/.gradle/jdks) la primera vez que se compila.
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+include ':app'
+
+apply from: 'capacitor.settings.gradle'
